@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Form</title>
+</head>
+<body>
+<!-- Если user.id == null, значит мы создаем нового, иначе редактируем -->
+<h1 th:if="${user.id == null}">Add New User</h1>
+<h1 th:if="${user.id != null}">Edit User</h1>
+
+<form th:action="@{/users/save}" method="post">
+    <!-- Скрытое поле для ID. Если мы создаем юзера, оно будет пустым -->
+    <input type="hidden" name="id" th:value="${user.id}"/>
+
+    <p>
+        <label>Name:</label>
+        <input type="text" name="name" th:value="${user.name}" required/>
+    </p>
+    <p>
+        <label>Email:</label>
+        <input type="email" name="email" th:value="${user.email}" required/>
+    </p>
+    <p>
+        <label>Age:</label>
+        <input type="number" name="age" th:value="${user.age}" required/>
+    </p>
+
+    <button type="submit">Save</button>
+    <a href="/users">Cancel</a>
+</form>
+</body>
+</html>
