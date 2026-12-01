@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список автомобилей</title>
+    <style>
+        table { border-collapse: collapse; width: 50%; margin-top: 20px; }
+        th, td { border: 1px solid black; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+<h1>Ours cars</h1>
+
+<br>
+<p>Sort:</p>
+<a href="/cars">All cars</a> |
+<a href="/cars?count=2">Show 2</a> |
+<a href="/cars?count=3">Show 3</a>
+
+<!-- th:each перебирает список "cars", который мы положили в Model в контроллере -->
+<table>
+    <thead>
+    <tr>
+        <th>Model</th>
+        <th>Year</th>
+        <th>Color</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="car : ${cars}">
+        <!-- th:text заменяет текст внутри тега на данные из объекта -->
+        <td th:text="${car.model}">Model</td>
+        <td th:text="${car.year}">Year</td>
+        <td th:text="${car.color}">Color</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
