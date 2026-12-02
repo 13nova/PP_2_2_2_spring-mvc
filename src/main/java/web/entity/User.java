@@ -1,13 +1,15 @@
-package web.model;
+package web.entity;
 
 import javax.persistence.*;
+import javax.persistence.Entity;
+import javax.persistence.Table;
 
 @Entity
-@Table(name = "users") // Указываем имя таблицы в БД
+@Table(name = "users")
 public class User {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // Автоинкремент для ID
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(name = "name")
@@ -19,7 +21,7 @@ public class User {
     @Column(name = "age")
     private Integer age;
 
-    // Обязательный пустой конструктор для Hibernate!
+
     public User() {
     }
 
@@ -36,7 +38,6 @@ public class User {
         this.age = age;
     }
 
-    // --- Геттеры и сеттеры ---
 
     public Long getId() {
         return id;

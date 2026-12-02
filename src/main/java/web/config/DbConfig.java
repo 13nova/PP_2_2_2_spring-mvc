@@ -13,10 +13,9 @@ import javax.sql.DataSource;
 import java.util.Properties;
 
     @Configuration
-    @EnableTransactionManagement // Включаем магию @Transactional
+    @EnableTransactionManagement
     public class DbConfig {
 
-        // 1. Настраиваем подключение (берем данные из твоего Util)
         @Bean
         public DataSource dataSource() {
             DriverManagerDataSource dataSource = new DriverManagerDataSource();
@@ -27,30 +26,25 @@ import java.util.Properties;
             return dataSource;
         }
 
-        // 2. Настраиваем EntityManagerFactory (вместо SessionFactory)
         @Bean
         public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
             LocalContainerEntityManagerFactoryBean em = new LocalContainerEntityManagerFactoryBean();
             em.setDataSource(dataSource());
+            em.setPackagesToScan("web.entity");
 
-            // Указываем пакет, где будет лежать твой класс User с аннотацией @Entity
-            em.setPackagesToScan("web.model");
 
-            // Указываем Hibernate как реализацию JPA
             HibernateJpaVendorAdapter vendorAdapter = new HibernateJpaVendorAdapter();
             em.setJpaVendorAdapter(vendorAdapter);
 
-            // Переносим настройки из твоего Util
             Properties properties = new Properties();
             properties.setProperty("hibernate.dialect", "org.hibernate.dialect.MySQLDialect");
             properties.setProperty("hibernate.show_sql", "true");
-            properties.setProperty("hibernate.hbm2ddl.auto", "update"); // Автосоздание таблиц
+            properties.setProperty("hibernate.hbm2ddl.auto", "update");
             em.setJpaProperties(properties);
 
             return em;
         }
 
-        // 3. Настраиваем менеджер транзакций (обязательно для EntityManager)
         @Bean
         public JpaTransactionManager transactionManager() {
             JpaTransactionManager transactionManager = new JpaTransactionManager();
