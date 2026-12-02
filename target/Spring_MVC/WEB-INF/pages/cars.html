@@ -18,7 +18,6 @@
 <a href="/cars?count=2">Show 2</a> |
 <a href="/cars?count=3">Show 3</a>
 
-<!-- th:each перебирает список "cars", который мы положили в Model в контроллере -->
 <table>
     <thead>
     <tr>
@@ -29,7 +28,6 @@
     </thead>
     <tbody>
     <tr th:each="car : ${cars}">
-        <!-- th:text заменяет текст внутри тега на данные из объекта -->
         <td th:text="${car.model}">Model</td>
         <td th:text="${car.year}">Year</td>
         <td th:text="${car.color}">Color</td>
